@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1f2933, #0b1120);
+  color: #e5e7eb;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 24px;
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.app-header p {
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+  padding: 16px 20px 20px;
+}
+
+.panel {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.upload-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.upload-label {
+  background: #4f46e5;
+  color: #e5e7eb;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 15px rgba(79, 70, 229, 0.45);
+}
+
+.upload-label:hover {
+  background: #6366f1;
+  transform: translateY(-1px);
+}
+
+#imageUpload {
+  display: none;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  max-height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #020617, #030712);
+  border: 1px dashed rgba(148, 163, 184, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-wrapper img,
+.image-wrapper canvas {
+  position: absolute;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.image-wrapper img {
+  object-fit: contain;
+}
+
+.info-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.buttons-group h2,
+.report-card h2,
+.export-group h2 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.buttons-group {
+  margin-bottom: 16px;
+}
+
+.buttons-group button,
+.export-group button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: linear-gradient(90deg, #111827, #020617);
+  color: #e5e7eb;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.buttons-group button:hover,
+.export-group button:hover {
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.4);
+  transform: translateY(-1px);
+}
+
+.report-card {
+  min-height: 160px;
+  margin-bottom: 16px;
+  background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), #020617);
+}
+
+#reportContent {
+  margin-top: 6px;
+  padding: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #e5e7eb;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+#reportContent p {
+  margin-bottom: 4px;
+}
+
+#reportContent .metric {
+  margin-bottom: 6px;
+}
+
+#reportContent .metric-title {
+  font-weight: 600;
+  color: #a5b4fc;
+}
+
+#reportContent .metric-value {
+  color: #e5e7eb;
+}
+
+#reportContent .metric-note {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.export-group button {
+  background: linear-gradient(90deg, #047857, #22c55e);
+  border-color: rgba(34, 197, 94, 0.6);
+}
+
+.export-group button + button {
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  border-color: rgba(168, 85, 247, 0.6);
+}
+
+.app-footer {
+  padding: 10px 20px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  font-size: 0.78rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}

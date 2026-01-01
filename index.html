@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Face Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script defer src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="style.css"/>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1> Analyze your Face now !</h1>
+      <p>Upload a portrait photo to analyze faces, symmetry, golden ratio, expressions, and beauty score.</p>
+    </header>
+
+    <main class="content">
+      <section class="panel image-panel">
+        <div class="upload-card">
+          <label for="imageUpload" class="upload-label">Choose Image</label>
+          <input type="file" id="imageUpload" accept="image/*" />
+          <span class="hint">Recommended: clear front-facing face image.</span>
+        </div>
+
+        <div class="image-wrapper" id="image-wrapper">
+          <img id="inputImage" alt="Uploaded preview" />
+          <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="info-bar">
+          <span id="facesCount">Faces detected: 0</span>
+          <span id="statusMessage">Status: Waiting for image...</span>
+        </div>
+      </section>
+
+      <section class="panel control-panel">
+        <div class="buttons-group">
+          <h2>Analysis Tools</h2>
+          <button id="btnExpressions">Analyze Expressions</button>
+          <button id="btnBeauty">Beauty Score</button>
+          <button id="btnSymmetry">Face Symmetry</button>
+          <button id="btnGoldenRatio">Golden Ratio</button>
+          <button id="btnCountFaces">Count Faces</button>
+        </div>
+
+        <div class="report-card" id="report-card">
+          <h2>Analysis Report</h2>
+          <div id="reportContent">
+            <p>No analysis yet. Upload an image and click any button.</p>
+          </div>
+        </div>
+
+        <div class="export-group">
+          <h2>Export Report</h2>
+          <button id="btnDownloadPDF">Download Report (PDF)</button>
+          <button id="btnDownloadJPG">Download Image (JPG)</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Face Analyzer Project by Cyber-Avengers group </span>
+    </footer>
+  </div>
+</body>
+</html>
